@@ -1,0 +1,51 @@
+# Zakarchy
+#
+# A cozy purple night. Deep plum-violet surfaces like a sky just after
+# sunset, a soft lavender accent for anything in focus, orchid pink at the
+# tail of every glow, and warm lantern-gold for the little lights in the
+# windows. This file is the source of truth: every other file in the theme
+# takes its colours from here.
+#
+# The ANSI slots are soft pastels with a violet lean, so terminal tools that
+# hardcode "green", "blue" and friends (fastfetch, ls, git) still feel like
+# part of the same evening.
+
+mode = "dark"
+
+# Lavender: focus, cursor, active border. The theme's purple.
+accent = "#b794f6"
+selection = "#3a2d5c"
+muted = "#7a6b9a"
+
+background = "#16121f"
+dark_background = "#110d19"
+darker_background = "#0b0812"
+lighter_background = "#221b31"
+
+foreground = "#ddd3f5"
+dark_foreground = "#a395c4"
+light_foreground = "#cbbfe8"
+bright_foreground = "#f2ecff"
+
+# Errors and deletions: a rose pink, kept apart from the lavender accent.
+red = "#f47fa4"
+# Lantern gold: warnings and the warm lights of the wallpapers.
+yellow = "#f5cf8f"
+orange = "#f2a57e"
+green = "#a8e0c5"
+cyan = "#94c8f0"
+blue = "#8fa8ff"
+magenta = "#e29bf2"
+brown = "#7a5670"
+
+bright_red = "#ff9ab8"
+bright_yellow = "#ffdfa8"
+bright_green = "#bff0d8"
+bright_cyan = "#b0dcfa"
+bright_blue = "#a9bcff"
+bright_magenta = "#efb5fa"
+
+# Shared by Hyprland window borders and the Omarchy shell (popups,
+# notifications, lock screen). Deep violet to lavender to orchid pink.
+hyprland_active_border = "rgba(7c5cd6dd) rgba(b794f6dd) rgba(b794f6dd) rgba(e29bf2bb) 45deg"
+hyprland_inactive_border = "rgba(3a2d5c99)"
