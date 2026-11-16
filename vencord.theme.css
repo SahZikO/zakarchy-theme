@@ -1,0 +1,374 @@
+/**
+ * @name Zakarchy
+ * @description Zakarchy, a cozy purple theme for Vesktop / Vencord, on top of the Midnight base thpm uses.
+ * @author zakaria
+ * @version 1.0.0
+ * @credits Effects adapted from Infrared Snooze by jagrat7 (https://github.com/jagrat7/omarchy-infrared-snooze-theme)
+ * @upstream https://github.com/refact0r/midnight-discord
+ */
+
+/*
+ * thpm installs this file into ~/.config/vesktop/themes/ instead of its
+ * generated stylesheet. The generated one takes Discord's accent from `blue`,
+ * so the client turns periwinkle; here the accent is lavender, the surfaces
+ * are deep plum, and the rose error colour is kept for mute, deafen and DnD.
+ */
+
+@import url("https://cdn.jsdelivr.net/gh/OldJobobo/thpm@main/assets/vencord/thpm-midnight.css");
+
+
+body {
+    --font: "Figtree";
+    --code-font: "Figtree";
+    font-weight: 400;
+
+    --gap: 12px;
+    --divider-thickness: 4px;
+    --border-thickness: 1px;
+
+    --animations: on;
+    --top-bar-height: var(--gap);
+    --top-bar-button-position: titlebar;
+    --top-bar-title-position: off;
+    --subtle-top-bar-title: off;
+    --custom-window-controls: off;
+    --custom-dms-icon: off;
+    --custom-dms-background: off;
+    --background-image: off;
+    --transparency-tweaks: off;
+    --remove-bg-layer: off;
+    --panel-blur: off;
+    --custom-chatbar: off;
+    --small-user-panel: on;
+
+    /* Zakarchy's own effects. See the bottom of the file. */
+    --twilight-haze: on;
+    --glowing-badges: on;
+    --firefly-typing: on;
+    --fading-messages: on;
+    --sleepy-scrollbars: on;
+    --glowing-server: on;
+}
+
+:root {
+    --colors: on;
+
+    /* Palette, copied from colors.toml. */
+    --zk-accent: #b794f6;
+    --zk-bg: #16121f;
+    --zk-darker-bg: #0b0812;
+    --zk-fg: #ddd3f5;
+    --zk-bright-fg: #f2ecff;
+    --zk-muted: #7a6b9a;
+
+    /* Text. text-0 sits on accent-coloured buttons and badges. */
+    --text-0: #16121f;
+    --text-1: #f2ecff;
+    --text-2: #ddd3f5;
+    --text-3: #cbbfe8;
+    --text-4: #7a6b9a;
+    --text-5: #a395c4;
+
+    /* Raised panels lift slightly toward the lavender foreground. bg-4 is the
+       chat, bg-1 the most raised panel. */
+    --bg-1: color-mix(in srgb, var(--zk-bg), var(--zk-fg) 8%);
+    --bg-2: color-mix(in srgb, var(--zk-bg), var(--zk-fg) 5%);
+    --bg-3: color-mix(in srgb, var(--zk-bg), var(--zk-fg) 3%);
+    --bg-4: var(--zk-bg);
+    /* Hovered and selected rows lift to a soft grey rather than a strong
+       purple tint, which turns muddy at this size. */
+    --hover: color-mix(in srgb, var(--zk-fg) 5%, transparent);
+    --active: color-mix(in srgb, var(--zk-fg) 9%, transparent);
+    --active-2: color-mix(in srgb, var(--zk-fg) 13%, transparent);
+    --message-hover: color-mix(in srgb, var(--zk-darker-bg) 55%, transparent);
+
+    /* Lavender accent: links, badges, unread pills, primary buttons. */
+    --accent-1: var(--zk-accent);
+    --accent-2: var(--zk-accent);
+    --accent-3: var(--zk-accent);
+    --accent-4: #c9adf8;
+    --accent-5: #9370db;
+    /* Mute, deafen and the like stay in the error rose, not the accent. */
+    --accent-new: var(--red-1);
+
+    /* Mentions glow lavender; replies to you are periwinkle so the two
+       never look the same. */
+    --mention: linear-gradient(to right, color-mix(in srgb, var(--zk-accent) 14%, transparent) 40%, transparent);
+    --mention-hover: linear-gradient(to right, color-mix(in srgb, var(--zk-accent) 8%, transparent) 40%, transparent);
+    --reply: linear-gradient(to right, color-mix(in srgb, #8fa8ff 12%, transparent) 40%, transparent);
+    --reply-hover: linear-gradient(to right, color-mix(in srgb, #8fa8ff 7%, transparent) 40%, transparent);
+
+    --online: #a8e0c5;
+    --dnd: #f47fa4;
+    --idle: #f5cf8f;
+    --streaming: #e29bf2;
+    --offline: #7a6b9a;
+
+    --border-light: color-mix(in srgb, var(--zk-muted) 18%, transparent);
+    --border: color-mix(in srgb, var(--zk-muted) 30%, transparent);
+    --border-hover: color-mix(in srgb, var(--zk-accent) 40%, transparent);
+    --button-border: color-mix(in srgb, var(--zk-fg) 12%, transparent);
+
+    --red-1: #ff9ab8;
+    --red-2: #f47fa4;
+    --red-3: #f47fa4;
+    --red-4: color-mix(in srgb, #f47fa4, #ffffff 14%);
+    --red-5: color-mix(in srgb, #f47fa4, #16121f 18%);
+    --green-1: #bff0d8;
+    --green-2: #a8e0c5;
+    --green-3: #a8e0c5;
+    --green-4: color-mix(in srgb, #a8e0c5, #ffffff 14%);
+    --green-5: color-mix(in srgb, #a8e0c5, #16121f 18%);
+    --blue-1: #a9bcff;
+    --blue-2: #8fa8ff;
+    --blue-3: #8fa8ff;
+    --blue-4: color-mix(in srgb, #8fa8ff, #ffffff 14%);
+    --blue-5: color-mix(in srgb, #8fa8ff, #16121f 18%);
+    --yellow-1: #ffdfa8;
+    --yellow-2: #f5cf8f;
+    --yellow-3: #f5cf8f;
+    --yellow-4: color-mix(in srgb, #f5cf8f, #ffffff 14%);
+    --yellow-5: color-mix(in srgb, #f5cf8f, #16121f 18%);
+    --purple-1: #efb5fa;
+    --purple-2: #e29bf2;
+    --purple-3: #e29bf2;
+    --purple-4: color-mix(in srgb, #e29bf2, #ffffff 14%);
+    --purple-5: color-mix(in srgb, #e29bf2, #16121f 18%);
+}
+
+::selection {
+    background: color-mix(in srgb, var(--zk-accent) 35%, transparent);
+    color: var(--zk-bright-fg);
+}
+
+/*
+ * Twilight haze. Messages soften as they sink toward the chat bar, like
+ * a city seen through evening mist. Once there's text in the bar it glows:
+ * the edge lights up in lavender and a soft glow rises off it, slowly
+ * swelling and settling. An empty bar stays quiet.
+ */
+@property --twilight-haze {
+    syntax: 'off | on';
+    inherits: false;
+    initial-value: on;
+}
+
+@container body style(--twilight-haze: on) {
+    .form_f75fb0 .channelTextArea_f75fb0 {
+        position: relative;
+        transition: box-shadow 0.8s ease;
+
+        /* The haze: a band above the bar that blurs whatever scrolls under
+           it, strongest where it meets the bar. Both bands fade out at the
+           sides too, so they never end in a hard edge past the bar's rounded
+           corners. */
+        &::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 100%;
+            height: 36px;
+            pointer-events: none;
+            backdrop-filter: blur(1.5px);
+            mask-image:
+                linear-gradient(to bottom, transparent, #000),
+                linear-gradient(to right, transparent, #000 64px, #000 calc(100% - 64px), transparent);
+            mask-composite: intersect;
+        }
+
+        /* The glow: a lavender light rising off the bar's top edge. */
+        &::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 100%;
+            height: 24px;
+            pointer-events: none;
+            background: linear-gradient(to top, color-mix(in srgb, var(--zk-accent) 4%, transparent), transparent);
+            mask-image: linear-gradient(to right, transparent, #000 64px, #000 calc(100% - 64px), transparent);
+            transform-origin: bottom;
+            opacity: 0;
+            transition: opacity 0.8s ease;
+        }
+
+        &:focus-within {
+            box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--zk-accent) 8%, transparent);
+        }
+
+        /* Discord only renders the placeholder while the bar is empty. */
+        &:not(:has(.placeholder_ec4baf)) {
+            box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--zk-accent) 18%, transparent);
+
+            &::after {
+                opacity: 1;
+            }
+
+            /* Only swell while you're in the bar. A draft left behind in a
+               window you've switched away from holds still instead of
+               redrawing every frame. */
+            &:focus-within::after {
+                animation: zk-shimmer 5s ease-in-out infinite alternate;
+            }
+        }
+    }
+
+    /* The "is typing" line sits just above the bar; keep it out of the haze. */
+    .inTextChannel_b88801 {
+        z-index: 1;
+    }
+}
+
+/*
+ * Glowing badges. Mention counts are the one thing here that should ask
+ * for attention, so they get a soft glow in their own rose that slowly
+ * brightens and fades.
+ */
+@property --glowing-badges {
+    syntax: 'off | on';
+    inherits: false;
+    initial-value: on;
+}
+
+@container body style(--glowing-badges: on) {
+    .numberBadge__463b7 {
+        position: relative;
+
+        &::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            box-shadow: 0 0 6px color-mix(in srgb, var(--accent-new) 45%, transparent);
+            pointer-events: none;
+            opacity: 0.6;
+        }
+    }
+
+    /* Breathing redraws every frame, so badges only breathe while Vesktop is
+       focused and hold a steady glow otherwise. */
+    body:focus-within .numberBadge__463b7::after {
+        animation: zk-breathe 5s ease-in-out infinite alternate;
+    }
+}
+
+/*
+ * Firefly typing dots. The "is typing" dots turn lavender with a faint glow,
+ * so Discord's own pulse makes them flicker like fireflies.
+ */
+@property --firefly-typing {
+    syntax: 'off | on';
+    inherits: false;
+    initial-value: on;
+}
+
+@container body style(--firefly-typing: on) {
+    .base_b88801 .dots_b88801 {
+        color: var(--zk-accent);
+    }
+
+    .dot_b88801 {
+        box-shadow: 0 0 4px color-mix(in srgb, var(--zk-accent) 40%, transparent);
+    }
+}
+
+/*
+ * Fading messages. A message you've sent is lavender while it's still sending
+ * (Discord already shows it at half opacity), then fades to normal text.
+ */
+@property --fading-messages {
+    syntax: 'off | on';
+    inherits: false;
+    initial-value: on;
+}
+
+@container body style(--fading-messages: on) {
+    .messageContent_c19a55 {
+        transition: color 1.2s ease;
+    }
+
+    .isSending_c19a55 {
+        color: var(--zk-accent);
+    }
+}
+
+/*
+ * Sleepy scrollbars. The chat's scrollbar is a little thinner, the thumb
+ * stays dim, lifts to soft grey under the pointer and only glows lavender
+ * while it's being dragged.
+ */
+@property --sleepy-scrollbars {
+    syntax: 'off | on';
+    inherits: false;
+    initial-value: on;
+}
+
+@container body style(--sleepy-scrollbars: on) {
+    #app-mount .auto_d125d2::-webkit-scrollbar-thumb {
+        border-width: 5px;
+    }
+
+    #app-mount :is(.auto_d125d2, .thin_d125d2)::-webkit-scrollbar-thumb:hover {
+        background-color: color-mix(in srgb, var(--zk-muted) 45%, var(--bg-1));
+    }
+
+    #app-mount :is(.auto_d125d2, .thin_d125d2)::-webkit-scrollbar-thumb:active {
+        background-color: color-mix(in srgb, var(--zk-accent) 60%, var(--bg-1));
+    }
+}
+
+/*
+ * Glowing server. The bar beside the server you're in, and the shorter one
+ * that grows when you hover a server, turn lavender and fade out at both ends,
+ * so they read as light rather than a block. The icon itself stays
+ * untouched; a glow around it turns into a smudge on the dark panel.
+ */
+@property --glowing-server {
+    syntax: 'off | on';
+    inherits: false;
+    initial-value: on;
+}
+
+@container body style(--glowing-server: on) {
+    /* The fade grows with the bar: none on the 8px unread dot, so it stays a
+       dot, and 30% at each end by the time it's hover height. Discord
+       animates the height, so the fade grows smoothly along with it. */
+    .item__58105 {
+        --zk-pill-fade: min(30%, (100% - 8px) / 2);
+        background-color: var(--zk-accent);
+        mask-image: linear-gradient(transparent, #000 var(--zk-pill-fade), #000 calc(100% - var(--zk-pill-fade)), transparent);
+    }
+
+    /* The unread dot keeps its own colour; hovering an unread server tints
+       it lavender as it grows, and it fades back as it shrinks. */
+    .item__58105.visible__58105:not(.hovered__58105, .selected__58105) {
+        background-color: var(--text-strong);
+    }
+
+    .full-motion .item__58105 {
+        transition: height 0.2s ease-out, opacity 0.2s ease-out, transform 0.2s ease-out, background-color 0.2s ease-out;
+    }
+}
+
+@keyframes zk-shimmer {
+    from { transform: scaleY(0.9); }
+    to { transform: scaleY(1); }
+}
+
+@keyframes zk-breathe {
+    from { opacity: 0.3; }
+    to { opacity: 0.9; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .form_f75fb0 .channelTextArea_f75fb0::after,
+    .numberBadge__463b7::after {
+        animation: none !important;
+    }
+}
+
+/* Discord adds .reduce-motion when its own Reduced Motion setting is on. */
+.reduce-motion :is(.form_f75fb0 .channelTextArea_f75fb0, .numberBadge__463b7)::after {
+    animation: none !important;
+}

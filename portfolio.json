@@ -1,0 +1,8 @@
+{
+  "type": "desktop",
+  "title": "Zakarchy",
+  "description": "A cozy purple night for Omarchy: deep plum surfaces, a lavender accent, orchid glows and 14 cozy anime and coding wallpapers in 4K.",
+  "tags": ["Omarchy", "Hyprland", "Purple", "Anime"],
+  "image": "preview.png",
+  "images": ["preview.png", "docs/palette.png"]
+}

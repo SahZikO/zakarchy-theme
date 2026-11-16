@@ -1,0 +1,146 @@
+-- Zakarchy: colours for gum prompts in Omarchy's terminal scripts
+-- (menus, confirmations, inputs, spinners). Loaded by Hyprland at login, so
+-- changes take effect for terminals opened after the next login.
+--
+-- Differences from Omarchy's generated version: the chosen item glows in the
+-- accent instead of sitting on a barely visible selection background, filter
+-- matches are lantern gold so they don't look like the cursor, directories are
+-- periwinkle, and log levels are gold so they don't read as errors.
+
+-- Gum Style (generic) Variables
+hl.env("FOREGROUND", "#ddd3f5")
+hl.env("BACKGROUND", "#16121f")
+hl.env("BORDER_FOREGROUND", "#b794f6")
+hl.env("BORDER_BACKGROUND", "#16121f")
+
+-- Gum Confirm Style Variables
+hl.env("GUM_CONFIRM_PROMPT_FOREGROUND", "#b794f6")
+hl.env("GUM_CONFIRM_PROMPT_BACKGROUND", "#16121f")
+hl.env("GUM_CONFIRM_SELECTED_FOREGROUND", "#16121f")
+hl.env("GUM_CONFIRM_SELECTED_BACKGROUND", "#b794f6")
+hl.env("GUM_CONFIRM_UNSELECTED_FOREGROUND", "#ddd3f5")
+hl.env("GUM_CONFIRM_UNSELECTED_BACKGROUND", "#221b31")
+
+-- Gum Input Style Variables
+hl.env("GUM_INPUT_PROMPT_FOREGROUND", "#b794f6")
+hl.env("GUM_INPUT_PROMPT_BACKGROUND", "#16121f")
+hl.env("GUM_INPUT_PLACEHOLDER_FOREGROUND", "#7a6b9a")
+hl.env("GUM_INPUT_PLACEHOLDER_BACKGROUND", "#16121f")
+hl.env("GUM_INPUT_CURSOR_FOREGROUND", "#b794f6")
+hl.env("GUM_INPUT_CURSOR_BACKGROUND", "#16121f")
+hl.env("GUM_INPUT_HEADER_FOREGROUND", "#a395c4")
+hl.env("GUM_INPUT_HEADER_BACKGROUND", "#16121f")
+
+-- Gum Choose Style Variables
+hl.env("GUM_CHOOSE_CURSOR_FOREGROUND", "#b794f6")
+hl.env("GUM_CHOOSE_CURSOR_BACKGROUND", "#16121f")
+hl.env("GUM_CHOOSE_HEADER_FOREGROUND", "#a395c4")
+hl.env("GUM_CHOOSE_HEADER_BACKGROUND", "#16121f")
+hl.env("GUM_CHOOSE_ITEM_FOREGROUND", "#ddd3f5")
+hl.env("GUM_CHOOSE_ITEM_BACKGROUND", "#16121f")
+hl.env("GUM_CHOOSE_SELECTED_FOREGROUND", "#b794f6")
+hl.env("GUM_CHOOSE_SELECTED_BACKGROUND", "#16121f")
+
+-- Gum Filter Style Variables
+hl.env("GUM_FILTER_PROMPT_FOREGROUND", "#b794f6")
+hl.env("GUM_FILTER_PROMPT_BACKGROUND", "#16121f")
+hl.env("GUM_FILTER_TEXT_FOREGROUND", "#ddd3f5")
+hl.env("GUM_FILTER_TEXT_BACKGROUND", "#16121f")
+hl.env("GUM_FILTER_MATCH_FOREGROUND", "#f5cf8f")
+hl.env("GUM_FILTER_CURSOR_TEXT_FOREGROUND", "#f2ecff")
+hl.env("GUM_FILTER_CURSOR_TEXT_BACKGROUND", "#16121f")
+hl.env("GUM_FILTER_SELECTED_FOREGROUND", "#b794f6")
+hl.env("GUM_FILTER_SELECTED_BACKGROUND", "#16121f")
+hl.env("GUM_FILTER_INDICATOR_FOREGROUND", "#b794f6")
+hl.env("GUM_FILTER_HEADER_FOREGROUND", "#a395c4")
+hl.env("GUM_FILTER_MATCH_BACKGROUND", "#16121f")
+hl.env("GUM_FILTER_HEADER_BACKGROUND", "#16121f")
+hl.env("GUM_FILTER_PLACEHOLDER_FOREGROUND", "#7a6b9a")
+hl.env("GUM_FILTER_PLACEHOLDER_BACKGROUND", "#16121f")
+hl.env("GUM_FILTER_INDICATOR_BACKGROUND", "#16121f")
+hl.env("GUM_FILTER_SELECTED_PREFIX_FOREGROUND", "#b794f6")
+hl.env("GUM_FILTER_SELECTED_PREFIX_BACKGROUND", "#16121f")
+hl.env("GUM_FILTER_UNSELECTED_PREFIX_FOREGROUND", "#7a6b9a")
+hl.env("GUM_FILTER_UNSELECTED_PREFIX_BACKGROUND", "#16121f")
+
+-- Gum Table Style Variables
+hl.env("GUM_TABLE_HEADER_FOREGROUND", "#b794f6")
+hl.env("GUM_TABLE_HEADER_BACKGROUND", "#16121f")
+hl.env("GUM_TABLE_CELL_FOREGROUND", "#ddd3f5")
+hl.env("GUM_TABLE_CELL_BACKGROUND", "#16121f")
+hl.env("GUM_TABLE_BORDER_FOREGROUND", "#7a6b9a")
+hl.env("GUM_TABLE_BORDER_BACKGROUND", "#16121f")
+hl.env("GUM_TABLE_SELECTED_FOREGROUND", "#f2ecff")
+hl.env("GUM_TABLE_SELECTED_BACKGROUND", "#3a2d5c")
+
+-- Gum Spin Style Variables
+hl.env("GUM_SPIN_SPINNER_FOREGROUND", "#b794f6")
+hl.env("GUM_SPIN_SPINNER_BACKGROUND", "#16121f")
+hl.env("GUM_SPIN_TITLE_FOREGROUND", "#ddd3f5")
+hl.env("GUM_SPIN_TITLE_BACKGROUND", "#16121f")
+
+-- Gum File Style Variables
+hl.env("GUM_FILE_CURSOR_FOREGROUND", "#b794f6")
+hl.env("GUM_FILE_CURSOR_BACKGROUND", "#16121f")
+hl.env("GUM_FILE_SYMLINK_FOREGROUND", "#94c8f0")
+hl.env("GUM_FILE_SYMLINK_BACKGROUND", "#16121f")
+hl.env("GUM_FILE_DIRECTORY_FOREGROUND", "#8fa8ff")
+hl.env("GUM_FILE_DIRECTORY_BACKGROUND", "#16121f")
+hl.env("GUM_FILE_FILE_FOREGROUND", "#ddd3f5")
+hl.env("GUM_FILE_FILE_BACKGROUND", "#16121f")
+hl.env("GUM_FILE_PERMISSIONS_FOREGROUND", "#7a6b9a")
+hl.env("GUM_FILE_PERMISSIONS_BACKGROUND", "#16121f")
+hl.env("GUM_FILE_SELECTED_FOREGROUND", "#b794f6")
+hl.env("GUM_FILE_SELECTED_BACKGROUND", "#16121f")
+hl.env("GUM_FILE_FILE_SIZE_FOREGROUND", "#7a6b9a")
+hl.env("GUM_FILE_FILE_SIZE_BACKGROUND", "#16121f")
+hl.env("GUM_FILE_HEADER_FOREGROUND", "#a395c4")
+hl.env("GUM_FILE_HEADER_BACKGROUND", "#16121f")
+
+-- Gum Pager Style Variables
+hl.env("GUM_PAGER_FOREGROUND", "#ddd3f5")
+hl.env("GUM_PAGER_BACKGROUND", "#16121f")
+hl.env("GUM_PAGER_LINE_NUMBER_FOREGROUND", "#7a6b9a")
+hl.env("GUM_PAGER_LINE_NUMBER_BACKGROUND", "#16121f")
+hl.env("GUM_PAGER_MATCH_FOREGROUND", "#f2ecff")
+hl.env("GUM_PAGER_MATCH_BACKGROUND", "#3a2d5c")
+hl.env("GUM_PAGER_MATCH_HIGH_FOREGROUND", "#16121f")
+hl.env("GUM_PAGER_MATCH_HIGH_BACKGROUND", "#b794f6")
+hl.env("GUM_PAGER_HELP_FOREGROUND", "#7a6b9a")
+hl.env("GUM_PAGER_HELP_BACKGROUND", "#16121f")
+
+-- Gum Write Style Variables
+hl.env("GUM_WRITE_BASE_FOREGROUND", "#ddd3f5")
+hl.env("GUM_WRITE_BASE_BACKGROUND", "#16121f")
+hl.env("GUM_WRITE_CURSOR_LINE_NUMBER_FOREGROUND", "#7a6b9a")
+hl.env("GUM_WRITE_CURSOR_LINE_NUMBER_BACKGROUND", "#16121f")
+hl.env("GUM_WRITE_CURSOR_LINE_FOREGROUND", "#ddd3f5")
+hl.env("GUM_WRITE_CURSOR_LINE_BACKGROUND", "#221b31")
+hl.env("GUM_WRITE_CURSOR_FOREGROUND", "#b794f6")
+hl.env("GUM_WRITE_CURSOR_BACKGROUND", "#16121f")
+hl.env("GUM_WRITE_END_OF_BUFFER_FOREGROUND", "#7a6b9a")
+hl.env("GUM_WRITE_END_OF_BUFFER_BACKGROUND", "#16121f")
+hl.env("GUM_WRITE_LINE_NUMBER_FOREGROUND", "#7a6b9a")
+hl.env("GUM_WRITE_LINE_NUMBER_BACKGROUND", "#16121f")
+hl.env("GUM_WRITE_HEADER_FOREGROUND", "#a395c4")
+hl.env("GUM_WRITE_HEADER_BACKGROUND", "#16121f")
+hl.env("GUM_WRITE_PLACEHOLDER_FOREGROUND", "#7a6b9a")
+hl.env("GUM_WRITE_PLACEHOLDER_BACKGROUND", "#16121f")
+hl.env("GUM_WRITE_PROMPT_FOREGROUND", "#ddd3f5")
+hl.env("GUM_WRITE_PROMPT_BACKGROUND", "#16121f")
+
+-- Gum Log Style Variables
+hl.env("GUM_LOG_LEVEL_FOREGROUND", "#f5cf8f")
+hl.env("GUM_LOG_LEVEL_BACKGROUND", "#16121f")
+hl.env("GUM_LOG_TIME_FOREGROUND", "#7a6b9a")
+hl.env("GUM_LOG_TIME_BACKGROUND", "#16121f")
+hl.env("GUM_LOG_PREFIX_FOREGROUND", "#ddd3f5")
+hl.env("GUM_LOG_PREFIX_BACKGROUND", "#16121f")
+hl.env("GUM_LOG_MESSAGE_FOREGROUND", "#ddd3f5")
+hl.env("GUM_LOG_MESSAGE_BACKGROUND", "#16121f")
+hl.env("GUM_LOG_KEY_FOREGROUND", "#8fa8ff")
+hl.env("GUM_LOG_KEY_BACKGROUND", "#16121f")
+hl.env("GUM_LOG_VALUE_FOREGROUND", "#ddd3f5")
+hl.env("GUM_LOG_VALUE_BACKGROUND", "#16121f")
+hl.env("GUM_LOG_SEPARATOR_FOREGROUND", "#7a6b9a")
+hl.env("GUM_LOG_SEPARATOR_BACKGROUND", "#16121f")
