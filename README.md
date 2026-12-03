@@ -50,9 +50,9 @@ omarchy theme install https://github.com/SahZikO/zakarchy-theme   # colours and 
 
 ## Sync your apps
 
-Omarchy already themes **Neovim**, **VS Code** and **Chromium** (plus terminals,
+Omarchy already themes Neovim, VS Code and Chromium (plus terminals,
 btop, Obsidian and more) from `colors.toml`. Zakarchy ships a small hook that
-adds **Firefox**, **Zen** and **Spotify**, and it follows whichever Omarchy
+adds Firefox, Zen and Spotify, and it follows whichever Omarchy
 theme you switch to, not only this one. The installer offers it, or:
 
 ```bash
