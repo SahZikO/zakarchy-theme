@@ -12,7 +12,7 @@ code = [
     [("use ", K), ("std::time::", P), ("Night", T), (";", P)],
     [],
     [("fn ", K), ("main", F), ("() {", P)],
-    [("    let ", K), ("mut ", K), ("me ", P), ("= ", C["cyan"]), ("Dev", T), ("::", P), ("new", F), ("(", P), ('"zakaria"', S), (");", P)],
+    [("    let ", K), ("mut ", K), ("me ", P), ("= ", C["cyan"]), ("Dev", T), ("::", P), ("new", F), ("(", P), ('"SahZikO"', S), (");", P)],
     [("    let ", K), ("tea ", P), ("= ", C["cyan"]), ("Mug", T), ("::", P), ("fill", F), ("(", P), ('"lavender"', S), (");", P)],
     [],
     [("    while ", K), ("Night", T), ("::", P), ("is_cozy", F), ("() {", P)],
